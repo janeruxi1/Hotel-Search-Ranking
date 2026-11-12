@@ -61,6 +61,16 @@ def test_examination_from_position_coefficients():
     assert th[4] == pytest.approx(0.6) and th[5] == pytest.approx(0.6)  # reserved slots carry forward
 
 
+def test_examination_ignores_extreme_coefficients():
+    # a slot with almost no clicks can push its coefficient to +/- infinity; it must not
+    # produce infinite weights, it takes the neighbouring slot's value instead
+    fit = SimpleNamespace(names=["pos_2", "pos_3", "pos_4"],
+                          beta=np.array([np.inf, np.log(0.5), -np.inf]))
+    th = ltr.examination(fit, max_slot=5)
+    assert np.isfinite(th[1:]).all()
+    assert th[2] == pytest.approx(1.0) and th[3] == pytest.approx(0.5) and th[4] == pytest.approx(0.5)
+
+
 def test_shown_order_agreement():
     search, _ = _blocks([3, 3])
     slots = np.array([1, 2, 3, 1, 2, 3])

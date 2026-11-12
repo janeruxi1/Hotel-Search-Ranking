@@ -190,6 +190,9 @@ def ndcg_per_search(search: np.ndarray, starts: np.ndarray, rel: np.ndarray, sco
         return np.where(idcg > 0, dcg / idcg, np.nan)
 
 
+MIN_EXAM, MAX_EXAM = 0.01, 10.0   # plausible range for examination relative to slot 1
+
+
 def examination(fit_click, max_slot: int = 40) -> np.ndarray:
     """Relative chance that a hotel in each slot is looked at, slot 1 = 1 (index = slot).
 
@@ -197,12 +200,20 @@ def examination(fit_click, max_slot: int = 40) -> np.ndarray:
     (the phase 3 model): under a position-based click model, exp(position coefficient) is the
     examination probability relative to slot 1. Slots without a coefficient (the reserved ones)
     take the nearest earlier slot's value.
+
+    A slot with almost no clicks can push its coefficient to an extreme (a value of 0 or infinity,
+    which would make the inverse-propensity weights infinite). Values outside [MIN_EXAM, MAX_EXAM]
+    are treated as missing and filled the same way; on the real data every slot is inside it.
     """
     theta = np.full(max_slot + 1, np.nan)
     theta[1] = 1.0
     for name, b in zip(fit_click.names, fit_click.beta):
         if name.startswith("pos_") and int(name[4:]) <= max_slot:
             theta[int(name[4:])] = np.exp(b)
+    with np.errstate(invalid="ignore"):
+        bad = ~np.isfinite(theta) | (theta < MIN_EXAM) | (theta > MAX_EXAM)
+    theta[bad] = np.nan
+    theta[1] = 1.0
     filled = pd.Series(theta[1:]).ffill().bfill().to_numpy()
     return np.r_[np.nan, filled]
 

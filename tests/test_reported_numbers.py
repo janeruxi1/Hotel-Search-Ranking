@@ -3,7 +3,8 @@ from hotelrank.data import ROOT
 from hotelrank.records import read_metrics
 
 MEMO = (ROOT / "reports" / "decision_memo.md").read_text(encoding="utf-8")
-README = (ROOT / "README.md").read_text(encoding="utf-8")
+# the README and its full-results page (docs/results.md) together
+README = "\n".join((ROOT / p).read_text(encoding="utf-8") for p in ("README.md", "docs/results.md"))
 
 
 def _expected():
