@@ -20,7 +20,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
       - name: Install
-        run: pip install -r requirements.txt -r app/requirements.txt ruff==0.6.9   # streamlit: the demo smoke test
+        run: pip install -r requirements-lock.txt ruff==0.6.9   # exact versions, app requirements included; requirements.txt keeps the ranges
       - name: Lint
         run: ruff check src tests scripts notebooks app
       - name: Tests
