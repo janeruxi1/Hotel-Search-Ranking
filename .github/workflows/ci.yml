@@ -14,8 +14,8 @@ jobs:
       HOTELRANK_SYNTHETIC: "1"   # the Kaggle data cannot be redistributed; CI runs on the synthetic table
       MPLBACKEND: Agg
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
