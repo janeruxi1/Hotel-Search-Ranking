@@ -47,6 +47,12 @@ up and to the right of reviews first beat it on both. Drawn from the recorded re
 orange is randomly ordered searches, where position is the only difference. The gap is the part of the top
 slots' advantage that belongs to the hotels (about 3.4× at position 30).*
 
+## Live demo
+
+[![The live demo](reports/figures/00_demo_screenshot.png)](https://janeruxi1-hotel-search-ranking.streamlit.app/)
+
+*A still of the [live demo](https://janeruxi1-hotel-search-ranking.streamlit.app/). The app sleeps after a few idle days; if it does, click "Yes, get this app back up" and it is ready in about a minute.*
+
 ## Data
 
 Expedia's hotel-search logs released for the ICDM 2013 Kaggle competition (November 2012 – June 2013).
